@@ -3,135 +3,249 @@
 <head>
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>PowerSync</title>
+    <title>PowerSync — Energy Monitoring and Load Control</title>
+    <meta name="description" content="PowerSync, a capstone energy monitoring and load control system built with Arduino, Raspberry Pi, MQTT, PHP, MySQL and a Windows app.">
     <link rel="stylesheet" href="style.css">
+    <script>if ('IntersectionObserver' in window) document.documentElement.classList.add('js');</script>
+    <script src="script.js" defer></script>
 </head>
 
 <body>
 
-<header class="main-header">
+<a class="skip-link" href="#overview">Skip to content</a>
+
+<header class="hero" id="top">
     <div class="logo-bar">
-        <img src="images/SMU.png" alt="School Logo" class="logo">
-        <img src="images/SEAIT.png" alt="Engineering Logo" class="logo">
+        <img src="images/SMU.png" alt="Saint Mary’s University logo" class="logo">
+        <img src="images/SEAIT.png" alt="Engineering school logo" class="logo">
     </div>
 
-    <div class="header-text">
-        <h1>PowerSync</h1>
-        <p><strong>Optimizing Energy Monitoring Through Arduino and Raspberry Pi Server-Based Control System</strong></p>
-        <p>
-            A capstone thesis project demonstrating full-stack development, embedded systems integration,
-            and data-driven energy optimization using Arduino and Raspberry Pi.
-        </p>
+    <h1>PowerSync</h1>
+    <p class="subtitle">Optimizing Energy Monitoring Through Arduino and Raspberry Pi Server-Based Control System</p>
+    <p class="lead">
+        A capstone thesis project demonstrating full-stack development, embedded systems integration,
+        and data-driven energy optimization using Arduino and Raspberry Pi.
+    </p>
+
+    <div class="hero-actions">
+        <a class="btn accent" href="#demo">Try the control demo</a>
+        <a class="btn ghost" href="#prototype">Watch the prototype</a>
     </div>
+
+    <ul class="stats">
+        <li><strong data-count="8">8</strong><span>relay channels</span></li>
+        <li><strong data-count="2">2</strong><span>interfaces: Windows app and website</span></li>
+        <li><strong data-count="25">25</strong><span>survey participants</span></li>
+        <li><strong data-count="68" data-suffix="%">68%</strong><span>rated the Windows app “Excellent”</span></li>
+    </ul>
 </header>
 
-<nav>
-    <a href="#overview">Overview</a>
-    <a href="#problem">Problem</a>
-    <a href="#solution">Solution</a>
-    <a href="#prototype">Prototype</a>
-    <a href="#tech">Technology Stack</a>
-    <a href="#role">My Role</a>
-    <a href="#results">Results</a>
-    <a href="#skills">Skills</a>
-    <a href="#thesis">Thesis Paper</a>
+<nav class="site-nav" aria-label="Sections">
+    <a class="nav-brand" href="#top">⚡ PowerSync</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <div class="nav-links" id="nav-links">
+        <a href="#overview">Overview</a>
+        <a href="#demo">Demo</a>
+        <a href="#how">How it works</a>
+        <a href="#prototype">Prototype</a>
+        <a href="#tech">Tech</a>
+        <a href="#role">My role</a>
+        <a href="#results">Results</a>
+        <a href="#thesis">Thesis</a>
+    </div>
+    <div class="progress" aria-hidden="true"></div>
 </nav>
 
-<section id="overview">
-    <h2>Project Overview</h2>
-    <div>
-        <p>
-            <strong>PowerSync</strong> is a smart energy monitoring and load control system developed for the
-            Technology Transfer and Business Development Office (TTBDO) of Saint Mary’s University.
-            The project focuses on real-time energy visibility, secure control, and actionable insights
-            aligned with ISO 50001 energy management standards.
-        </p>
-    </div>
-</section>
+<main>
 
-<section id="problem">
-    <h2>Problem Statement</h2>
-    <div class="card">
+<section id="overview" class="reveal">
+    <h2>Project Overview</h2>
+    <p>
+        <strong>PowerSync</strong> is a smart energy monitoring and load control system developed for the
+        Technology Transfer and Business Development Office (TTBDO) of Saint Mary’s University.
+        The project focuses on real-time energy visibility, secure control, and actionable insights
+        aligned with ISO 50001 energy management standards.
+    </p>
+
+    <h3 class="sub">The problem</h3>
+    <div class="card problem">
         <p>
             University facilities lacked a centralized way to monitor energy consumption, identify inefficiencies,
             and control electrical loads remotely. Manual monitoring resulted in delayed responses,
             higher energy costs, and limited data for decision-making.
         </p>
     </div>
-</section>
 
-<section id="solution">
-    <h2>Solution</h2>
-    <div class="card">
-        <h3>Data Visualization</h3>
-        <p>
-            A web-based dashboard presents daily and weekly statistics for informed energy management.
-        </p>
+    <h3 class="sub">The solution</h3>
+    <div class="grid">
+        <div class="card lift"><h3>Data Visualization</h3><p>A web-based dashboard presents daily and weekly statistics for informed energy management.</p></div>
+        <div class="card lift"><h3>Remote Load Control</h3><p>A Windows app switches electrical loads on and off over the local network.</p></div>
+        <div class="card lift"><h3>Role-based Access</h3><p>Every user signs in, and only administrators can manage accounts.</p></div>
     </div>
 </section>
 
-<!-- ✅ FIXED PROTOTYPE SECTION -->
-<section id="prototype">
+<section id="demo" class="band reveal">
+    <div class="inner">
+        <h2>Try the Control Panel</h2>
+        <p>Click a light to switch it, or switch a whole panel, and watch the readings respond.</p>
+        <p class="sim-note"><strong>Simulation.</strong> This runs in your browser and is not connected to hardware. The room layout, wattages and readings are illustrative.</p>
+
+        <div class="demo">
+            <div class="floor">
+                <div class="panel">
+                    <div class="panel-head">
+                        <h3>Panel 1</h3>
+                        <div>
+                            <button type="button" class="btn small on" data-panel="1" data-state="on">All ON</button>
+                            <button type="button" class="btn small off" data-panel="1" data-state="off">All OFF</button>
+                        </div>
+                    </div>
+                    <div class="rooms">
+                        <div class="room">
+                            <h4>Office</h4>
+                            <div class="bulbs">
+                                <button type="button" class="bulb" data-panel="1" data-room="Office" data-relay="1" data-watts="60" aria-pressed="true"><i></i>Relay 1</button>
+                                <button type="button" class="bulb" data-panel="1" data-room="Office" data-relay="2" data-watts="60" aria-pressed="false"><i></i>Relay 2</button>
+                            </div>
+                        </div>
+                        <div class="room">
+                            <h4>Makerlab</h4>
+                            <div class="bulbs">
+                                <button type="button" class="bulb" data-panel="1" data-room="Makerlab" data-relay="3" data-watts="90" aria-pressed="false"><i></i>Relay 3</button>
+                                <button type="button" class="bulb" data-panel="1" data-room="Makerlab" data-relay="4" data-watts="90" aria-pressed="false"><i></i>Relay 4</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-head">
+                        <h3>Panel 2</h3>
+                        <div>
+                            <button type="button" class="btn small on" data-panel="2" data-state="on">All ON</button>
+                            <button type="button" class="btn small off" data-panel="2" data-state="off">All OFF</button>
+                        </div>
+                    </div>
+                    <div class="room">
+                        <h4>Laboratory</h4>
+                        <div class="bulbs four">
+                            <button type="button" class="bulb" data-panel="2" data-room="Laboratory" data-relay="5" data-watts="120" aria-pressed="true"><i></i>Relay 5</button>
+                            <button type="button" class="bulb" data-panel="2" data-room="Laboratory" data-relay="6" data-watts="120" aria-pressed="true"><i></i>Relay 6</button>
+                            <button type="button" class="bulb" data-panel="2" data-room="Laboratory" data-relay="7" data-watts="120" aria-pressed="false"><i></i>Relay 7</button>
+                            <button type="button" class="bulb" data-panel="2" data-room="Laboratory" data-relay="8" data-watts="120" aria-pressed="false"><i></i>Relay 8</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="monitor">
+                <div class="readouts">
+                    <div><span>Active loads</span><strong id="r-active">–</strong></div>
+                    <div><span>Power</span><strong id="r-power">–</strong></div>
+                    <div><span>Current</span><strong id="r-current">–</strong></div>
+                </div>
+                <canvas id="chart" role="img" aria-label="Simulated current draw over the last minute"></canvas>
+                <p class="chart-stats">Last minute: average <b id="s-avg">–</b> · min <b id="s-min">–</b> · max <b id="s-max">–</b></p>
+                <h4>Command log</h4>
+                <ol id="log" aria-live="polite"><li class="empty">Switch a light to see the command travel.</li></ol>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="how" class="reveal">
+    <h2>How It Works</h2>
+    <p>Select a part to see what it does, or trace a path through the system.</p>
+
+    <div class="pill-row">
+        <button type="button" class="pill" data-trace="app,pi,arduino,relay,loads">▶ Trace a switch command</button>
+        <button type="button" class="pill" data-trace="pi,web">▶ Trace a dashboard view</button>
+    </div>
+
+    <div class="flow">
+        <div class="sources">
+            <button type="button" class="node" data-node="app">Windows App<small>control</small></button>
+            <button type="button" class="node" data-node="web">Website<small>statistics</small></button>
+        </div>
+        <span class="wire">LAN</span>
+        <button type="button" class="node" data-node="pi">Raspberry Pi 4<small>broker and server</small></button>
+        <span class="wire">MQTT</span>
+        <button type="button" class="node" data-node="arduino">Arduino Uno<small>+ Wiznet 5100</small></button>
+        <span class="wire">pins</span>
+        <button type="button" class="node" data-node="relay">Relay board<small>8 channels</small></button>
+        <span class="wire">power</span>
+        <button type="button" class="node" data-node="loads">Loads<small>scale model</small></button>
+    </div>
+
+    <div class="card node-detail" aria-live="polite">
+        <h3 id="node-title">Raspberry Pi 4</h3>
+        <p id="node-text">The central server. It runs the MQTT broker, Node-RED and the Apache, MySQL and PHP stack. The prototype used generated test data in place of live sensor readings.</p>
+    </div>
+</section>
+
+<section id="prototype" class="reveal">
     <h2>Prototype Demonstration</h2>
     <p>
         This section showcases the system prototype, including hardware setup,
         dashboard interface, and real-time energy monitoring demonstrations.
     </p>
 
-    <div class="video-grid">
-        <div class="video-card">
-            <h3>Prototype System and Windows App Overview</h3>
-            <iframe
-                src="https://www.youtube.com/embed/rf_V_y3qti8"
-                title="Prototype Overview"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowfullscreen>
-            </iframe>
-        </div>
-
-        <div class="video-card">
-            <h3>PowerSync Website Showcase</h3>
-            <iframe
-                src="https://www.youtube.com/embed/Fwcj7KWKlOc"
-                title="Website Showcase"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowfullscreen>
-            </iframe>
-        </div>
+    <div class="pill-row" id="video-tabs">
+        <button type="button" class="pill" data-video="rf_V_y3qti8" data-title="Prototype System and Windows App Overview" aria-pressed="true">Hardware and Windows app</button>
+        <button type="button" class="pill" data-video="Fwcj7KWKlOc" data-title="PowerSync Website Showcase" aria-pressed="false">Website showcase</button>
     </div>
+    <div class="player" id="player"></div>
+    <p class="video-links">
+        Watch on YouTube:
+        <a href="https://youtu.be/rf_V_y3qti8" target="_blank" rel="noopener noreferrer">Prototype overview</a> ·
+        <a href="https://youtu.be/Fwcj7KWKlOc" target="_blank" rel="noopener noreferrer">Website showcase</a>
+    </p>
 </section>
 
-<section id="tech">
+<section id="tech" class="reveal">
     <h2>Technology Stack</h2>
+    <p>Select a technology to see where it fits.</p>
     <div class="card">
-        <span class="tag">Arduino Uno</span>
-        <span class="tag">Raspberry Pi</span>
-        <span class="tag">Node-RED</span>
-        <span class="tag">MQTT</span>
-        <span class="tag">PHP</span>
-        <span class="tag">MySQL</span>
-        <span class="tag">HTML</span>
-        <span class="tag">CSS</span>
-        <span class="tag">JavaScript</span>
-        <span class="tag">Windows App</span>
+        <div class="pill-row" id="tech-tags">
+            <button type="button" class="pill" aria-pressed="true" data-info="Receives switching commands over Ethernet and drives the relay board.">Arduino Uno</button>
+            <button type="button" class="pill" aria-pressed="false" data-info="Central server: MQTT broker, Node-RED, web server and database.">Raspberry Pi</button>
+            <button type="button" class="pill" aria-pressed="false" data-info="The bridge between the hardware and the software.">Node-RED</button>
+            <button type="button" class="pill" aria-pressed="false" data-info="Publish and subscribe messages between the Raspberry Pi and the Arduino.">MQTT</button>
+            <button type="button" class="pill" aria-pressed="false" data-info="Server-side logic for the website.">PHP</button>
+            <button type="button" class="pill" aria-pressed="false" data-info="Stores the energy readings and user accounts.">MySQL</button>
+            <button type="button" class="pill" aria-pressed="false" data-info="Structure of the monitoring website.">HTML</button>
+            <button type="button" class="pill" aria-pressed="false" data-info="Styling of the monitoring website.">CSS</button>
+            <button type="button" class="pill" aria-pressed="false" data-info="Dashboard charts and statistics, drawn with Chart.js.">JavaScript</button>
+            <button type="button" class="pill" aria-pressed="false" data-info="C# desktop app for load control, built in Visual Studio with ScottPlot graphs.">Windows App</button>
+        </div>
+        <p class="tech-info" aria-live="polite"><strong id="tech-name">Arduino Uno</strong> — <span id="tech-text">Receives switching commands over Ethernet and drives the relay board.</span></p>
     </div>
 </section>
 
-<section id="role">
-    <h2>My Role & Contributions</h2>
+<section id="role" class="reveal">
+    <h2>My Role &amp; Contributions</h2>
+    <div class="grid">
+        <div class="card lift"><span class="num">01</span><p>Designed the overall system architecture and data flow</p></div>
+        <div class="card lift"><span class="num">02</span><p>Developed Arduino logic for relay-based load control</p></div>
+        <div class="card lift"><span class="num">03</span><p>Developed the Windows App for the project</p></div>
+        <div class="card lift"><span class="num">04</span><p>Conducted usability testing and data analysis</p></div>
+    </div>
+</section>
+
+<section id="results" class="reveal">
+    <h2>Results &amp; Impact</h2>
     <div class="card">
-        <ul>
-            <li>Designed the overall system architecture and data flow</li>
-            <li>Developed Arduino logic for relay-based load control</li>
-            <li>Developed the Windows App for the project</li>
-            <li>Conducted usability testing and data analysis</li>
+        <p>Interface ratings from the online usability survey of 25 participants:</p>
+        <div class="pill-row" id="survey-tabs">
+            <button type="button" class="pill" aria-pressed="true" data-scores="68,22.67,8,1.3">Windows app</button>
+            <button type="button" class="pill" aria-pressed="false" data-scores="69,22,9,0">Website</button>
+        </div>
+        <ul class="bars">
+            <li><span>Excellent</span><div class="track"><div class="fill" style="width:68%"></div></div><b>68%</b></li>
+            <li><span>Commendable</span><div class="track"><div class="fill" style="width:22.67%"></div></div><b>22.67%</b></li>
+            <li><span>Competent</span><div class="track"><div class="fill" style="width:8%"></div></div><b>8%</b></li>
+            <li><span>Challenging</span><div class="track"><div class="fill" style="width:1.3%"></div></div><b>1.3%</b></li>
         </ul>
-    </div>
-</section>
-
-<section id="results">
-    <h2>Results & Impact</h2>
-    <div class="card">
         <ul>
             <li>Over 68% of evaluators rated the system as <strong>Excellent</strong></li>
             <li>Demonstrated reliable real-time communication between hardware and software</li>
@@ -140,18 +254,18 @@
     </div>
 </section>
 
-<section id="skills">
+<section id="skills" class="reveal">
     <h2>Skills Demonstrated</h2>
     <div class="grid">
-        <div class="card"><strong>Embedded Systems</strong><br>Arduino, Sensors, Relays</div>
-        <div class="card"><strong>IoT & Networking</strong><br>MQTT, LAN Security</div>
-        <div class="card"><strong>Backend</strong><br>PHP, MySQL</div>
-        <div class="card"><strong>Frontend</strong><br>HTML, CSS, JavaScript, C#</div>
-        <div class="card"><strong>Engineering Practice</strong><br>AGILE, Documentation, Testing</div>
+        <div class="card lift"><strong>Embedded Systems</strong><br>Arduino, Sensors, Relays</div>
+        <div class="card lift"><strong>IoT &amp; Networking</strong><br>MQTT, LAN Security</div>
+        <div class="card lift"><strong>Backend</strong><br>PHP, MySQL</div>
+        <div class="card lift"><strong>Frontend</strong><br>HTML, CSS, JavaScript, C#</div>
+        <div class="card lift"><strong>Engineering Practice</strong><br>AGILE, Documentation, Testing</div>
     </div>
 </section>
 
-<section id="thesis">
+<section id="thesis" class="reveal">
     <h2>Full Thesis Paper</h2>
 
     <div class="card thesis-card">
@@ -174,15 +288,19 @@
         </ul>
 
         <div class="thesis-actions">
-            <a href="thesis/PowerSync.pdf" download class="btn">⬇ Download Full Thesis (PDF)</a>
+            <a href="thesis/PowerSync.pdf" download class="btn solid">⬇ Download Full Thesis (PDF)</a>
             <a href="thesis/PowerSync.pdf" target="_blank" class="btn outline">📖 View Online</a>
         </div>
     </div>
 </section>
 
+</main>
+
 <footer>
-    <p>© 2025 PowerSync | Portfolio Project</p>
+    <p>© 2025 PowerSync | Portfolio Project · <a href="https://lloydangelotadeo.github.io/My-Portfolio/">More of my work</a></p>
 </footer>
+
+<a class="to-top" href="#top" aria-label="Back to top">↑</a>
 
 </body>
 </html>
